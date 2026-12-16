@@ -23,11 +23,15 @@ Download the latest release from [Modrinth](https://modrinth.com/shader/oh-shiny
 
 ## Features
 
-- Soft or pixel-aligned sun, moon, and mob shadows
-- Colored block lighting and dynamic hand light
-- Reflective water with ripples, caustics, and waving foliage
-- Custom sunsets, sun rays, Milky Way sky, anti-aliasing, and color grading
-- [Distant Horizons](https://modrinth.com/mod/distanthorizons) and [Voxy](https://modrinth.com/mod/voxy) (Iris) support
+- Sun and moon shadows with soft or pixelated edges
+- Colored block lighting from torches, soul fire, sea lanterns, amethyst, etc.
+- Dynamic hand lighting from held torches and lanterns
+- Reflective water with ripples and caustics
+- Customizable sunsets, stars and Milky Way
+- Bloom, sun rays, ambient occlusion and waving foliage
+- TAA, FXAA, sharpening and adjustable color grading
+- [Distant Horizons](https://modrinth.com/mod/distanthorizons) and [Voxy](https://modrinth.com/mod/voxy) support
+- Low, Medium, High and Ultra presets
 
 Made from [Metallum Extra](https://github.com/ohjey/metallum-extra)'s shaders by [ohjey](https://github.com/ohjey), published with permission.
 
