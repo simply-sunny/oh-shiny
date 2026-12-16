@@ -11,24 +11,32 @@
 
 </div>
 
-## Install
-
-Download the latest release from [Modrinth](https://modrinth.com/shader/oh-shiny-shaders) or [Releases](https://github.com/simply-sunny/oh-shiny/releases) and drop the zip into your `shaderpacks` folder:
-
-| Minecraft | Loader | Dependencies |
-| --- | --- | --- |
-| 1.20.1 – 26.3 | [Iris](https://modrinth.com/mod/iris) | [Sodium](https://modrinth.com/mod/sodium) |
-| 26.2 – 26.3 | [Vitrail](https://modrinth.com/mod/vitrail-shaders) | [Sodium](https://modrinth.com/mod/sodium) (Vulkan) |
-| 26.2 – 26.3 | [Leadlight](https://github.com/ohjey/leadlight) | Metallum (Apple Silicon) |
+A standalone shader pack based on [Metallum Extra](https://github.com/ohjey/metallum-extra), with colored lighting, soft shadows, reflective water and a customizable sky.
 
 ## Features
 
-- Soft or pixel-aligned sun, moon, and mob shadows
-- Colored block lighting and dynamic hand light
-- Reflective water with ripples, caustics, and waving foliage
-- Custom sunsets, sun rays, Milky Way sky, anti-aliasing, and color grading
-- [Distant Horizons](https://modrinth.com/mod/distanthorizons) and [Voxy](https://modrinth.com/mod/voxy) (Iris) support
+- Soft or pixel-aligned sun, moon and mob shadows
+- Colored block lighting and held item lighting
+- Reflective water with ripples and caustics
+- Customizable sunsets, sun rays, fog and waving foliage
+- Bloom, ambient occlusion, TAA, FXAA, sharpening and color grading
+- [Distant Horizons](https://modrinth.com/mod/distanthorizons) and [Voxy](https://modrinth.com/mod/voxy) support with Iris
+- Low, Medium, High and Ultra presets
 
-Made from [Metallum Extra](https://github.com/ohjey/metallum-extra)'s shaders by [ohjey](https://github.com/ohjey), published with permission.
+## Installation
 
-Having a problem? [Make an issue.](https://github.com/simply-sunny/oh-shiny/issues)
+1. Install [Iris](https://modrinth.com/mod/iris) and [Sodium](https://modrinth.com/mod/sodium).
+2. Download the shader pack from [Modrinth](https://modrinth.com/shader/oh-shiny-shaders) or [GitHub Releases](https://github.com/simply-sunny/oh-shiny/releases) and drop the zip into your `shaderpacks` folder.
+3. Enable oh shiny! under Video Settings → Shader Packs.
+
+For Minecraft 1.20.1–26.3, use the OpenGL renderer with Iris builds that do not support Vulkan. [Vitrail](https://modrinth.com/mod/vitrail-shaders) is also an option for Vulkan on 26.2–26.3. On 26.4, Iris 1.12 and newer support Vulkan.
+
+On Apple Silicon, Metallum and Leadlight are no longer recommended. With Iris supporting Vulkan and MoltenVK translating Vulkan to Metal, there is little reason to use a separate renderer for shaders. In my experience, Leadlight offers little performance improvement at the cost of mod compatibility.
+
+Medium is the default preset. Lower the shadow distance or disable mob shadows if you need better performance.
+
+## Credits
+
+Based on the shaders originally built into [Metallum Extra](https://github.com/ohjey/metallum-extra) by [ohjey](https://github.com/ohjey) and contributors. Adapted into a standalone shader pack and maintained by simply-sunny.
+
+Published with the original author's [permission](docs/permission.png) under the [MIT License](LICENSE). The original copyright notice and license are preserved.
