@@ -49,7 +49,8 @@ vec3 mx_block_light_color(vec3 position) {
 #endif
 }
 
-#if defined HAND_LIGHT && !defined MX_LOD_PASS
+#ifdef HAND_LIGHT
+#ifndef MX_LOD_PASS
 // The color of a light held in the hand: item.properties gives light-giving items the ids block.properties gives
 // the blocks, 10100 + their place in mx_light_palette.
 vec3 mx_held_light_color(int item) {
@@ -75,6 +76,7 @@ vec4 mx_hand_light(vec3 position) {
     return vec4(mx_held_light_color(heldItemId2), off_hand);
 }
 #endif
+#endif
 
 // How the ripples overhead change the sunlight at a point: seen from under water, sunlight arrives through the
 // surface.
@@ -91,7 +93,8 @@ vec3 mx_lit(vec3 albedo, vec3 normal, vec3 position, vec2 light, float facing, f
     float sky = mix(mx_light_curve(light.y), light.y * light.y, 0.5);
     float block_level = light.x;
     vec3 block_color = mx_block_light_color(position);
-#if defined HAND_LIGHT && !defined MX_LOD_PASS
+#ifdef HAND_LIGHT
+#ifndef MX_LOD_PASS
     // Where a held light and the world's both reach, the stronger sets how bright it is, and their colors mix
     // by how strong each is.
     vec4 hand = mx_hand_light(position);
@@ -99,6 +102,7 @@ vec3 mx_lit(vec3 albedo, vec3 normal, vec3 position, vec2 light, float facing, f
         block_color = (block_color * block_level + hand.rgb * hand.a) / (block_level + hand.a);
         block_level = max(block_level, hand.a);
     }
+#endif
 #endif
     float block = mx_light_curve(block_level);
 

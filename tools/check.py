@@ -3,7 +3,8 @@ off, with Distant Horizons running, and Voxy's patch inside a stand-in for Voxy'
 
 For each variant the settings are changed as the shader pack screen would change them, includes are expanded
 from the shaders folder as Iris does, the macros Iris defines are added after #version, and each stage is
-compiled. Catches GLSL mistakes without starting the game; it does not check how anything looks.
+compiled. Catches GLSL mistakes without starting the game; it does not check how anything looks. Settings without a
+name, a label for each value or a place on a screen fail too.
 
     python3 tools/check.py            (needs glslangValidator: brew install glslang)
 """
@@ -163,12 +164,41 @@ def check_voxy(name, root):
     return failures
 
 
+def check_options(shaders):
+    """Every option in settings.glsl is on a screen and has a name, and every value it can take has a label."""
+    options = {}
+    for line in (shaders / "lib" / "settings.glsl").read_text().split("\n"):
+        define = re.match(r"(?://)?#define (\w+)", line)
+        constant = re.match(r"const \w+ (\w+) = ", line)
+        values = re.search(r"// .*\[([^\]]+)\]", line)
+        if (define and "//" in line[2:]) or (constant and values):
+            options[(define or constant)[1]] = values[1].split() if values else []
+    labels = {line.split("=")[0] for line in (shaders / "lang" / "en_us.lang").read_text().split("\n")}
+    properties = (shaders / "shaders.properties").read_text()
+    shown = {word for line in re.findall(r"^screen(?:\.[A-Z]+)?=(.*)", properties, re.M) for word in line.split()}
+    shown = {word for word in shown if word[0] not in "<["}
+    problems = [f"{name} is on no settings screen" for name in options if name not in shown]
+    code = "\n".join(path.read_text() for path in shaders.rglob("*") if path.suffix in {".glsl", ".fsh", ".vsh"})
+    switches = [name for name, values in options.items() if not values]
+    # Iris makes a switch only of a #define that some #ifdef or #ifndef reads; #if defined does not count
+    problems += [f"no #ifdef reads {name}, so Iris drops its switch" for name in switches
+                 if not re.search(rf"^#ifn?def {name}\b", code, re.M)]
+    problems += [f"a settings screen lists {name}, which is no option" for name in sorted(shown - options.keys())]
+    for name, values in options.items():
+        needed = [f"option.{name}", f"option.{name}.comment"] + [f"value.{name}.{value}" for value in values]
+        problems += [f"en_us.lang has no {key}" for key in needed if key not in labels]
+    for problem in problems:
+        print(f"options: {problem}")
+    print(f"options: {len(options)} checked, {len(problems)} problems")
+    return len(problems)
+
+
 def main():
     if shutil.which("glslangValidator") is None:
         sys.exit("glslangValidator not found (brew install glslang, or apt install glslang-tools)")
     with tempfile.TemporaryDirectory() as work:
         work = Path(work)
-        failures = 0
+        failures = check_options(PACK / "shaders")
         for name, changes in VARIANTS.items():
             for lod in ["none", "dh", "voxy"]:
                 failures += check_variant(name, changes, work, lod)

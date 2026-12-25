@@ -101,11 +101,7 @@ float mx_shadow_from(vec3 position, vec3 unbent, vec3 normal) {
     float depth = coord.z - 0.15 * MX_SHADOW_DEPTH_PER_BLOCK;
 
 #ifdef PIXEL_SHADOWS
-    // How much of the pixel is in shadow, from four lookups spread over it, a quarter pixel either way along the
-    // surface. The map's texels slide over the world as the player moves (it follows the player exactly; see
-    // shadowIntervalSize in settings.glsl), and a single lookup at the pixel's middle flips whenever an edge
-    // drawn into the map lands a texel this side or that of it, so edges crawl. How much of the pixel is
-    // covered hardly changes as they slide.
+    // Four lookups, as a single one flips and makes edges crawl whenever the map's centre steps after the player.
     vec3 across = normalize(cross(normal, abs(normal.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
     vec3 along = cross(normal, across);
     float quarter = 0.25 / float(PIXEL_SHADOWS_SIZE);
