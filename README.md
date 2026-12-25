@@ -17,7 +17,7 @@ Download the latest release from [Modrinth](https://modrinth.com/shader/oh-shiny
 
 | Minecraft | Loader | Dependencies |
 | --- | --- | --- |
-| 1.20.1 – 26.4 | [Iris](https://modrinth.com/mod/iris) | [Sodium](https://modrinth.com/mod/sodium) |
+| 1.20.1 – 26.4.1 | [Iris](https://modrinth.com/mod/iris) | [Sodium](https://modrinth.com/mod/sodium) |
 | 26.2 – 26.3 | [Vitrail](https://modrinth.com/mod/vitrail-shaders) | [Sodium](https://modrinth.com/mod/sodium) (Vulkan) |
 
 Metallum and Leadlight are no longer recommended on Apple Silicon. With Iris now supporting Vulkan and MoltenVK translating Vulkan to Metal, there is little performance benefit to using Leadlight, especially given the loss of mod compatibility.
