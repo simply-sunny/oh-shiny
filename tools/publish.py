@@ -4,10 +4,11 @@ The Modrinth version copies its loaders and game versions from the latest one th
 its project description can only be changed on the site. Add the new IDs to MODRINTH.md afterwards.
 
     python3 tools/build.py
-    MODRINTH_API_KEY=... python3 tools/publish.py modrinth [--dry-run]
+    MODRINTH_API_KEY=... python3 tools/publish.py modrinth [--dry-run] [--replace-listing]
     CURSEFORGE_API_KEY=... python3 tools/publish.py curseforge [--dry-run]
 """
 
+import difflib
 import json
 import os
 import re
@@ -52,13 +53,20 @@ def file_part(mime):
             f"Content-Type: {mime}\r\n\r\n").encode() + ZIP.read_bytes()
 
 
-def modrinth(dry_run):
+def modrinth(dry_run, replace_listing):
     headers = {"Authorization": os.environ["MODRINTH_API_KEY"]}
     head, body = (PACK / "MODRINTH.md").read_text().split("\n---\n", 1)
     summary = dict(re.findall(r"^\| ([^|]+?) \| (.+?) \|$", head, re.M))["Summary"]
     versions = call(f"{MODRINTH}/project/{MODRINTH_PROJECT}/version", headers)
     if any(version["version_number"] == VERSION for version in versions):
         sys.exit(f"{VERSION} is already on Modrinth")
+    live = call(f"{MODRINTH}/project/{MODRINTH_PROJECT}", headers)
+    changed = list(difflib.unified_diff([live["description"], *live["body"].strip().splitlines()],
+                                        [summary, *body.strip().splitlines()], "live page", "MODRINTH.md", lineterm=""))
+    # The page can also be edited on the site; the upload would put the older text back.
+    if changed and not replace_listing:
+        sys.exit("\n".join(changed) + "\n\nThe live page differs from MODRINTH.md. Copy the site's text into it, or pass"
+                 " --replace-listing to replace the page.")
     latest = versions[0]
     data = {
         "project_id": MODRINTH_PROJECT,
@@ -86,7 +94,7 @@ def modrinth(dry_run):
     print("Modrinth version", version["id"])
 
 
-def curseforge(dry_run):
+def curseforge(dry_run, _):
     headers = {"X-Api-Token": os.environ["CURSEFORGE_API_KEY"]}
     types = {kind["id"]: kind["slug"] for kind in call(f"{CURSEFORGE}/game/version-types", headers)}
     ids = {}
@@ -119,7 +127,7 @@ def main():
         sys.exit(__doc__)
     if not ZIP.is_file():
         sys.exit(f"missing {ZIP}, run tools/build.py")
-    {"modrinth": modrinth, "curseforge": curseforge}[sys.argv[1]]("--dry-run" in sys.argv)
+    {"modrinth": modrinth, "curseforge": curseforge}[sys.argv[1]]("--dry-run" in sys.argv, "--replace-listing" in sys.argv)
 
 
 if __name__ == "__main__":
