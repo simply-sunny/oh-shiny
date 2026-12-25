@@ -181,10 +181,8 @@ vec4 mx_water(vec3 tint, vec3 position, vec3 flat_normal, vec2 light, float fog)
     float glint = pow(towards_light, 900.0) * 70.0 + pow(towards_light, 80.0) * 0.7;
     vec4 hit = vec4(0.0);
     if (MxReflections) {
-        // Far-off water takes fewer, longer steps: there the steps are small on screen anyway.
-        bool far_off = distance_to > 64.0;
         hit = mx_reflect_scene(mat3(gbufferModelView) * position, mat3(gbufferModelView) * mirrored,
-                               mx_dither(gl_FragCoord.xy), far_off ? 7 : 12, far_off ? 1.9 : 1.75, far_off ? 2 : 4);
+                               mx_dither(gl_FragCoord.xy), 12, 1.75, 4);
     }
     // The sky, only where the world mirrored does not cover it; under a roof or deep in a cave there is none.
     vec3 reflection = hit.rgb * hit.a;
