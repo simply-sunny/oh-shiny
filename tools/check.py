@@ -175,14 +175,15 @@ def check_options(shaders):
             options[(define or constant)[1]] = values[1].split() if values else []
     labels = {line.split("=")[0] for line in (shaders / "lang" / "en_us.lang").read_text().split("\n")}
     properties = (shaders / "shaders.properties").read_text()
-    shown = {word for line in re.findall(r"^screen(?:\.[A-Z]+)?=(.*)", properties, re.M) for word in line.split()}
+    shown = {word for line in re.findall(r"^screen(?:\.(?!columns)\w+)?=(.*)", properties, re.M) for word in line.split()}
     shown = {word for word in shown if word[0] not in "<["}
     problems = [f"{name} is on no settings screen" for name in options if name not in shown]
     code = "\n".join(path.read_text() for path in shaders.rglob("*") if path.suffix in {".glsl", ".fsh", ".vsh"})
+    code = re.sub(r"/\*.*?\*/", "", code, flags=re.S)
     switches = [name for name, values in options.items() if not values]
     # Iris makes a switch only of a #define that some #ifdef or #ifndef reads; #if defined does not count
     problems += [f"no #ifdef reads {name}, so Iris drops its switch" for name in switches
-                 if not re.search(rf"^#ifn?def {name}\b", code, re.M)]
+                 if not re.search(rf"^[ \t]*#ifn?def {name}\b", code, re.M)]
     problems += [f"a settings screen lists {name}, which is no option" for name in sorted(shown - options.keys())]
     for name, values in options.items():
         needed = [f"option.{name}", f"option.{name}.comment"] + [f"value.{name}.{value}" for value in values]
