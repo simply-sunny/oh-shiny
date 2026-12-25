@@ -49,45 +49,40 @@ Earlier CurseForge file IDs aren't recorded.
 
 # oh shiny!
 
-A shader pack for Minecraft 1.20.1–26.3, with colored lighting, soft shadows, reflective water, and a cinematic sky.
-
-## Content Disclosures
-
-- **Source work:** the shaders formerly built into [Metallum Extra](https://github.com/ohjey/metallum-extra) by **[ohjey](https://github.com/ohjey)**, licensed under the MIT License. Credit for that original work belongs to them.
-- **This pack:** standalone adaptation and ongoing development by **[simply-sunny](https://github.com/simply-sunny)**.
-- **Permission:** ohjey gave explicit permission to distribute oh shiny! on Modrinth and CurseForge. Proof: [Discord screenshot](https://github.com/simply-sunny/oh-shiny/blob/main/docs/permission.png)
-- **License:** distributed under the **MIT License**. The original copyright notice, “Copyright (c) 2026 Metallum Extra contributors,” and full license are preserved in the downloadable pack.
-
-### Changes from the original
-
-- Standalone shader pack with its own settings screen and Low, Medium, High and Ultra presets
-- TAA, FXAA and sharpening, plus adjustable color grading
-- Pixel Shadows, a single shadow blur setting, and shadows that stay put as you move
-- Distant Horizons and Voxy support
-- Sun ray strength options, height-based fog, and under-water sun bending
-- Performance work on water, shadows, ambient occlusion and glow
-- Lit redstone ore glow and other lighting changes
-
-Full history: [commits](https://github.com/simply-sunny/oh-shiny/commits/main) and [CHANGELOG](https://github.com/simply-sunny/oh-shiny/blob/main/CHANGELOG.md).
+A standalone shader pack based on [Metallum Extra](https://github.com/ohjey/metallum-extra), with colored lighting, soft shadows, reflective water and a cinematic sky.
 
 ## Features
 
-- Sun and moon shadows, with soft or pixelated edges
-- Colored light from torches, soul fire, sea lanterns, and amethyst, etc.
-- Light from held torches and lanterns
-- Reflective water with ripples and caustics
-- Sunsets in gold and coral, or a color you pick, plus stars and the Milky Way
-- Bloom, sun rays, ambient occlusion, and moving foliage
-- TAA, FXAA, sharpening, and adjustable color grading
+- Colored lighting and held item lighting
+- Soft and pixelated shadows
+- Reflective water, ripples and caustics
+- Customizable skies, sunsets, fog and sun rays
+- Bloom, ambient occlusion and waving foliage
+- TAA, FXAA, sharpening and color grading
 - Distant Horizons and Voxy support
-- Low, Medium, High, and Ultra quality presets
+- Low, Medium, High and Ultra presets
+
+## Changes from Metallum Extra
+
+- Standalone shader pack with configurable settings
+- Improved shadow stability and filtering
+- Additional anti-aliasing and post-processing options
+- Improved water, shadows, ambient occlusion and emissive lighting performance
+- Expanded lighting and atmospheric customization
+- Distant Horizons and Voxy compatibility
 
 ## Installation
 
-1. Install Iris with Sodium, or use Metallum with [Leadlight](https://github.com/ohjey/leadlight) on Apple silicon.
-2. Download the shader pack ZIP and place it in your `shaderpacks` folder without extracting it.
-3. Select it under Options → Video Settings → Shader Packs.
+1. Install Iris and Sodium.
+2. Place the downloaded ZIP in your `shaderpacks` folder.
+3. Enable oh shiny! under Video Settings → Shader Packs.
 
-Medium is the default preset. Lower shadow distance or disable mob shadows if you need better performance.
+On Apple Silicon, Metallum and Leadlight are no longer recommended. With Iris now supporting Vulkan and MoltenVK providing Vulkan compatibility on macOS, Leadlight offers little performance benefit while introducing additional compatibility limitations.
 
-[Source code](https://github.com/simply-sunny/oh-shiny) · [Report issues](https://github.com/simply-sunny/oh-shiny/issues)
+Medium is the default preset. Lower shadow distance or disable entity shadows for better performance.
+
+## Credits
+
+Originally developed by [ohjey](https://github.com/ohjey) and the Metallum Extra contributors. Adapted into a standalone shader pack and maintained by simply-sunny.
+
+Distributed with the original author's [permission](https://github.com/simply-sunny/oh-shiny/blob/main/docs/permission.png) under the MIT License. The original copyright notice and license are preserved.
