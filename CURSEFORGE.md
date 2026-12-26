@@ -32,13 +32,13 @@ Earlier file IDs aren't recorded.
 
 # oh shiny!
 
-A shader pack for Minecraft 1.20.1–26.3, with colored lighting, soft shadows, reflective water, and a cinematic sky.
+A shader pack for Minecraft 1.20.1–26.4.1, with colored lighting, soft shadows, reflective water, and a cinematic sky.
 
 ## Credits
 
 The original shaders were created by **[ohjey](https://github.com/ohjey)** and the **[Metallum Extra contributors](https://github.com/ohjey/metallum-extra)**. oh shiny! is derived from the shaders formerly built into Metallum Extra. Credit for that original work belongs to them.
 
-Standalone adaptation and ongoing development: **[simply-sunny](https://github.com/simply-sunny)**. Published with the original author’s permission.
+Standalone adaptation and ongoing development: **[simply-sunny](https://github.com/simply-sunny)**. Published with the original author’s [permission](https://github.com/simply-sunny/oh-shiny/blob/main/docs/permission.png).
 
 Distributed under the **MIT License**. The original copyright notice, “Copyright (c) 2026 Metallum Extra contributors,” and full license are preserved in the downloadable pack.
 
@@ -56,9 +56,13 @@ Distributed under the **MIT License**. The original copyright notice, “Copyrig
 
 ## Installation
 
-1. Install Iris with Sodium, or use Metallum with [Leadlight](https://github.com/ohjey/leadlight) on Apple silicon.
+1. Install Iris and Sodium.
 2. Download the shader pack ZIP and place it in your `shaderpacks` folder without extracting it.
 3. Select it under Options → Video Settings → Shader Packs.
+
+For Vulkan, Iris 1.12.3 or newer on Minecraft 26.3 – 26.4.1 is recommended. [Vitrail](https://modrinth.com/mod/vitrail-shaders) is not recommended.
+
+[Metallum](https://modrinth.com/mod/metallum-mc) and [Leadlight](https://github.com/ohjey/leadlight) are no longer recommended on Apple Silicon, now that Iris supports Vulkan.
 
 Medium is the default preset. Lower shadow distance or disable mob shadows if you need better performance.
 

@@ -79,7 +79,9 @@ A standalone shader pack based on [Metallum Extra](https://github.com/ohjey/meta
 2. Place the downloaded ZIP in your `shaderpacks` folder.
 3. Enable oh shiny! under Video Settings → Shader Packs.
 
-On Apple Silicon, Metallum and Leadlight are no longer recommended. With Iris now supporting Vulkan and MoltenVK providing Vulkan compatibility on macOS, Leadlight offers little performance benefit while introducing additional compatibility limitations.
+For Vulkan, Iris 1.12.3 or newer on Minecraft 26.3 – 26.4.1 is recommended. [Vitrail](https://modrinth.com/mod/vitrail-shaders) is not recommended.
+
+[Metallum](https://modrinth.com/mod/metallum-mc) and [Leadlight](https://github.com/ohjey/leadlight) are no longer recommended on Apple Silicon, now that Iris supports Vulkan.
 
 Medium is the default preset. Lower shadow distance or disable entity shadows for better performance.
 
