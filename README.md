@@ -15,12 +15,18 @@
 
 Download the latest release from [Modrinth](https://modrinth.com/shader/oh-shiny-shaders) or [Releases](https://github.com/simply-sunny/oh-shiny/releases) and drop the zip into your `shaderpacks` folder:
 
+<div align="center">
+
 | Minecraft | Loader | Dependencies |
 | --- | --- | --- |
 | 1.20.1 – 26.4.1 | [Iris](https://modrinth.com/mod/iris) | [Sodium](https://modrinth.com/mod/sodium) |
-| 26.2 – 26.3 | [Vitrail](https://modrinth.com/mod/vitrail-shaders) | [Sodium](https://modrinth.com/mod/sodium) (Vulkan) |
+| 26.3 – 26.4.1 (Vulkan) | [Iris](https://modrinth.com/mod/iris) 1.12.3+ | [Sodium](https://modrinth.com/mod/sodium) |
 
-Metallum and Leadlight are no longer recommended on Apple Silicon. With Iris now supporting Vulkan and MoltenVK translating Vulkan to Metal, there is little performance benefit to using Leadlight, especially given the loss of mod compatibility.
+</div>
+
+For Vulkan, Iris is recommended. [Vitrail](https://modrinth.com/mod/vitrail-shaders) is not recommended.
+
+[Metallum](https://modrinth.com/mod/metallum-mc) and [Leadlight](https://github.com/ohjey/leadlight) are no longer recommended on Apple Silicon, now that Iris supports Vulkan.
 
 ## Features
 
@@ -34,6 +40,6 @@ Metallum and Leadlight are no longer recommended on Apple Silicon. With Iris now
 - [Distant Horizons](https://modrinth.com/mod/distanthorizons) and [Voxy](https://modrinth.com/mod/voxy) support
 - Low, Medium, High and Ultra presets
 
-Made from [Metallum Extra](https://github.com/ohjey/metallum-extra)'s shaders by [ohjey](https://github.com/ohjey), published with permission.
+Made from [Metallum Extra](https://github.com/ohjey/metallum-extra)'s shaders by [ohjey](https://github.com/ohjey), published with [permission](docs/permission.png).
 
 Having a problem? [Make an issue.](https://github.com/simply-sunny/oh-shiny/issues)
